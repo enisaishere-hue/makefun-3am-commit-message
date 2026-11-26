@@ -28,6 +28,10 @@ def main(argv):
     path = os.path.join(directory, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as out:
         out.write(MESSAGE + "\n")
+    with open(path, "r", encoding="utf-8") as out:
+        if out.read() != MESSAGE + "\n":
+            sys.stderr.write("entry.txt does not match the message\n")
+            return 1
     print(MESSAGE)
     return 0
 
