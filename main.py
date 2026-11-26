@@ -7,6 +7,12 @@ directory (MAKEFUN_OUTPUT_DIR, default /output, or a first argument)
 and prints it.
 """
 
+# The commit message is doing three jobs at once: claiming a fix,
+# confessing a break, and blaming the hour. Quoting "fixed it" in
+# the message is the tell — nobody who actually fixed it at 3 AM
+# writes it that way. The tests being "too tired to argue" gives the
+# machines the same exhaustion as the human, which is the whole bit.
+
 import os
 import sys
 
