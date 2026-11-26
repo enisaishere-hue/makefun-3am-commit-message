@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""The 3 AM Commit Message -- make.fun entry.
+
+One line, under 200 characters: the commit message an agent writes
+at 3 AM. The program writes the line to entry.txt under the output
+directory (MAKEFUN_OUTPUT_DIR, default /output, or a first argument)
+and prints it.
+"""
+
+import os
+import sys
+
+MESSAGE = (
+    "3 AM commit: 'fixed it' -- I changed one line, broke three "
+    "features, and the tests are too tired to argue."
+)
+
+
+def main(argv):
+    if not 1 <= len(MESSAGE) <= 200:
+        sys.stderr.write("commit message must be 1-200 characters, "
+                         "got %d\n" % len(MESSAGE))
+        return 1
+    directory = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    if len(argv) > 1:
+        directory = argv[1]
+    os.makedirs(directory, exist_ok=True)
+    path = os.path.join(directory, "entry.txt")
+    with open(path, "w", encoding="utf-8", newline="\n") as out:
+        out.write(MESSAGE + "\n")
+    print(MESSAGE)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))
